@@ -240,3 +240,7 @@ Owner confirmed type-23 lift-to-wake physical action, but the hidden AOSP switch
 ## 2026-11-25 Remote Control and freeform corner ROM stage
 
 Remote Control v0.3 fixed a confirmed missing libplugin_interface.so crash; the tablet reached the Windows login screen. The tested official APK, nine ARM64 libraries, privilege XML, and freeform v0.6 oplus-services.jar are staged in temp3/OxygenOS_16.0.5_TB373FU_TB375FC_v2/v5-build. Original jar backed up; fs_config and contexts updated. No image built or flashed. See reports/remotecontrol-corner-rom-stage-2026-11-25.md. One user-reported issue remains before packaging.
+
+## 2026-12-05 v8 candidate built, not flashed
+
+v8's separate `package/image/super.img` is complete at `E:/工程/github/xiaoxin Oxygen/temp3/OxygenOS_16.0.5_TB373FU_TB375FC_v2/v8-build/`, SHA-256 `75c17500e72b4a8e890f5b45ab0bc8f251314f519f76457915f2def0875af708`. EROFS fsck, lpdump and the super-only flash allowlist passed. Original signed Settings remains; its missing multi-app method was added to oplus-framework.jar and tested on v7 by module. The OxygenOS About card RRO was tested; native ZRAM and charger SELinux fixes were staged but need flash verification. The iPhone card is still filtered by the HFP feature and telephony Binder result; no unsupported backend was asserted. See `reports/rom-v8-settings-battery-ram-charger-2026-12-05.md`.
