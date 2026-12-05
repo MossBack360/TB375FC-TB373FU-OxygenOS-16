@@ -3,6 +3,8 @@ package dev.mossback360.fixo.iphonesms;
 import android.content.Context;
 import android.database.Cursor;
 import android.provider.ContactsContract.CommonDataKinds.Phone;
+import android.provider.ContactsContract.CommonDataKinds.Nickname;
+import android.provider.ContactsContract.Data;
 import android.provider.ContactsContract.RawContacts;
 import android.telephony.PhoneNumberUtils;
 import android.util.Log;
@@ -159,23 +161,41 @@ public final class ModuleMain extends XposedModule {
             while (cursor.moveToNext()) iphoneRawContactIds.add(cursor.getLong(0));
         }
         if (iphoneRawContactIds.isEmpty()) return null;
-        Map<String, Integer> numbers = new HashMap<>();
+        Set<Long> nicknameIds = new HashSet<>();
+        try (Cursor cursor = context.getContentResolver().query(
+                Data.CONTENT_URI, new String[] {Nickname.NAME, Nickname.RAW_CONTACT_ID},
+                Data.MIMETYPE + "=?", new String[] {Nickname.CONTENT_ITEM_TYPE}, null)) {
+            if (cursor != null) while (cursor.moveToNext()) {
+                long id = cursor.getLong(1);
+                if (iphoneRawContactIds.contains(id) && wanted.equals(normalizeName(cursor.getString(0)))) {
+                    nicknameIds.add(id);
+                }
+            }
+        }
+        Map<Long, Map<String, Integer>> displayMatches = new HashMap<>();
+        Map<Long, Map<String, Integer>> nicknameMatches = new HashMap<>();
         try (Cursor cursor = context.getContentResolver().query(
                 Phone.CONTENT_URI, new String[] {Phone.DISPLAY_NAME, Phone.NUMBER, Phone.RAW_CONTACT_ID,
                         Phone.IS_SUPER_PRIMARY, Phone.IS_PRIMARY, Phone.TYPE},
                 null, null, null)) {
             if (cursor == null) return null;
             while (cursor.moveToNext()) {
-                if (!iphoneRawContactIds.contains(cursor.getLong(2))) continue;
-                if (!wanted.equals(normalizeName(cursor.getString(0)))) continue;
+                long id = cursor.getLong(2);
+                if (!iphoneRawContactIds.contains(id)) continue;
+                boolean displayMatch = wanted.equals(normalizeName(cursor.getString(0)));
+                if (!displayMatch && !nicknameIds.contains(id)) continue;
                 String number = PhoneNumberUtils.normalizeNumber(cursor.getString(1));
                 if (number == null || countDigits(number) < 3) continue;
                 int rank = cursor.getInt(3) != 0 ? 4
                         : cursor.getInt(4) != 0 ? 3
                         : cursor.getInt(5) == Phone.TYPE_MOBILE ? 2 : 1;
-                numbers.merge(number, rank, Math::max);
+                Map<Long, Map<String, Integer>> matches = displayMatch ? displayMatches : nicknameMatches;
+                matches.computeIfAbsent(id, ignored -> new HashMap<>()).merge(number, rank, Math::max);
             }
         }
+        Map<Long, Map<String, Integer>> matches = displayMatches.isEmpty() ? nicknameMatches : displayMatches;
+        if (matches.size() != 1) return null;
+        Map<String, Integer> numbers = matches.values().iterator().next();
         String selected = null;
         int bestRank = 0;
         boolean tie = false;

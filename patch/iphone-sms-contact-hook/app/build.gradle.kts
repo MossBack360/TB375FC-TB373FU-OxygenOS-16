@@ -7,8 +7,8 @@ android {
         applicationId = "dev.mossback360.fixo.iphonesms"
         minSdk = 30
         targetSdk = 30
-        versionCode = 7
-        versionName = "0.7-contact-match-trial"
+        versionCode = 8
+        versionName = "0.8-contact-match-trial"
     }
     buildTypes { release { isMinifyEnabled = false } }
     compileOptions {

@@ -1,7 +1,7 @@
 name=iPhone SMS Contact Match Trial
 id=fixo_iphone_sms_contact_trial
-version=0.7
-versionCode=7
+version=0.8
+versionCode=8
 author=MossBack360
 description=Resolve an iPhone notification title to one unique PBAP phone number before OPlus SMS injection.
 minApiVersion=102
