@@ -1,0 +1,3 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="iPhone 短信联系人匹配（试验）" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+</manifest>
