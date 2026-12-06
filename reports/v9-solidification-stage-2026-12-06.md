@@ -43,3 +43,8 @@ HFP 语音修复落在 Lenovo Audio HAL 的 hfp_enable、BTCVSD/mSBC PCM 与系�
 `dex-patch-manifest.json`：逐 APK/JAR 改动的 DEX 条目；所有其他 ZIP 内容保持一致。
 `integration-sources/`：本轮转换代码及脚本。
 `pending-native/hfp/tested-module/`：当前实机已验证模块的完整只读快照。
+
+
+## 后续：Marvels 回调 mock 已通过
+
+2026-12-06 后续验证确认模型回调能通过原厂限幅/DPC 改变实际报告的亮度并恢复。现已将 MarvelsAIBrightnessSupport=1 的单行配置合入活动 v9 候选树，原适配配置其余字节保持一致。此条更新先前“AI 亮度暂不入树”的状态；真实训练/预测质量仍未验收，不因此解除 v9 的构建前检查。详见 reports/ai-brightness-callback-mock-2026-12-06.md。

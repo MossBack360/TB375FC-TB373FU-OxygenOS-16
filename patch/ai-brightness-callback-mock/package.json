@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node -e \"require('fs').mkdirSync('build',{recursive:true})\" && frida-compile mock.js -o build/mock-agent.js"
+  },
+  "dependencies": {
+    "frida-java-bridge": "7.1.0",
+    "frida-compile": "19.1.0"
+  }
+}
