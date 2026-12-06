@@ -1,4 +1,4 @@
-锘縡rom pathlib import Path
+from pathlib import Path
 import hashlib,json,os,shutil,subprocess,zipfile
 ROOT=Path('/tmp/fixo-project')
 ROM=Path('/tmp/fixo-rom-source')
