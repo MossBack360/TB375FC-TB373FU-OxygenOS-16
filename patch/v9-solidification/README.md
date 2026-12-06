@@ -1,0 +1,1 @@
+This directory records the v9 candidate migration, not an unattended build pipeline. See reports/v9-solidification-stage-2026-12-06.md and BUILD_NOT_READY.json beside the ROM staging directory. Never replay initial staging over an existing tree. No image-build command is provided. Generated APK/JAR/DEX and proprietary decompiled code are intentionally excluded.

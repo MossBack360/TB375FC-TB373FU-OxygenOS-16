@@ -270,3 +270,7 @@ Installed fixo_region_row_trial v0.2-test; reboot verified ROW identity and earl
 ## 2026-12-06 confirmed first off-mode charger blank repair
 
 Owner accepted charger v0.8: bypass only first secondary-display cleanup/redraw at0x1a024 (TBZ -> B0x1a084). Charger SHA256 c09e85b757f2fda950caa2101020bce24fa8f922b3a40b90811fd0d11efadb2a; paired with no-percent frontend v0.2. This is original OOS charger binary plus bounded patch, not an AOSP-recompiled frontend. Exact ZIPs archived in temp3/稳定安装/01-当前启用-Magisk; source and rollback under adjacent source/old-version folders. ROM solidification pending; no ROM tree changed. See reports/charger-first-secondary-redraw-2026-12-06.md for evidence and artifact hashes.
+
+## 2026-12-06 v9 native staging checkpoint
+
+Separate persistent tree `/home/gy/fixo-rom/v9-stage-20261206`; Windows E temp3 ROM `v9-build` contains manifests, metadata and all changed-file copies. Latest ROW, card/capsule, virtualcomm, charger and ZRAM files are staged. SMS, volume, Recents and mosaic Hooks were translated into native component code candidates and bounded DEX replacements; ZIP content assertions and APK alignment checks pass. No images built or device changed. HFP native service/SELinux and Bluetooth/PBAP migration remain pending; package scanning and native boot remain unverified. Current tested HFP bundle is preserved in pending-native/hfp. Do not pack as a completed release; see reports/v9-solidification-stage-2026-12-06.md.
