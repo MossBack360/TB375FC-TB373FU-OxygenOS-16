@@ -1,0 +1,6 @@
+id=fixo_hfp_pcm_bridge
+name=TB375FC iPhone Call Audio Bridge
+version=0.10-clean-mode3-test
+versionCode=10
+author=MossBack360
+description=Automatic BTCVSD mSBC duplex bridge for the verified Lenovo HAL.
