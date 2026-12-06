@@ -96,3 +96,7 @@ Preserve the 12-module 2026-09-14 base plus launcher-corner v1.1-test, smart-ref
 
 ## 2026-12-06 full-screen volume background trial
 Owner confirmed expanded volume background corners visually correct after installing io.github.mossback360.volumecorner v0.1-test and restarting SystemUI. Background-only hook reads current ro.oplus.display.rc.size=26,26,26,26; SystemUI APK unchanged. Independent hook-hit log and full reboot regression still pending; no ROM-tree staging. Source patch/volume-fullscreen-corner; archive temp4/volume-fullscreen-corner-v0.1. See reports/volume-fullscreen-corner-2026-12-06.md. Dolby work paused by owner; its v0.1 trial remains installed, GEQ restored, audible processing unconfirmed. HFP bridge unchanged.
+
+
+## 2026-12-06 ROW account and weather configuration
+Installed fixo_region_row_trial v0.2-test; reboot verified ROW identity and early-mounted feature XML hash 10fcc5764fabcf87adf92bae55fa524e4e3e09767efdd1ef907d775df49e87ad. Removed India Settings in_version flag, restored stock GLO EU membership/timezone endpoints, removed India-only weather host override; all unrelated feature entries unchanged. Owner replied everything now normal. No APK replacement, no locale/persist-region change or data wipe; actual account sign-in and isolated weather fallback A/B not independently tested. Archive temp4/international-region-account-v0.2; source patch/region-row-trial/build_v0_2.py. Native ROM-tree merge remains pending. See reports/international-account-weather-region-2026-12-06.md.
