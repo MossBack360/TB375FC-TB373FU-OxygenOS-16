@@ -100,3 +100,7 @@ Owner confirmed expanded volume background corners visually correct after instal
 
 ## 2026-12-06 ROW account and weather configuration
 Installed fixo_region_row_trial v0.2-test; reboot verified ROW identity and early-mounted feature XML hash 10fcc5764fabcf87adf92bae55fa524e4e3e09767efdd1ef907d775df49e87ad. Removed India Settings in_version flag, restored stock GLO EU membership/timezone endpoints, removed India-only weather host override; all unrelated feature entries unchanged. Owner replied everything now normal. No APK replacement, no locale/persist-region change or data wipe; actual account sign-in and isolated weather fallback A/B not independently tested. Archive temp4/international-region-account-v0.2; source patch/region-row-trial/build_v0_2.py. Native ROM-tree merge remains pending. See reports/international-account-weather-region-2026-12-06.md.
+
+## 2026-12-06 confirmed first off-mode charger blank repair
+
+Owner accepted charger v0.8: bypass only first secondary-display cleanup/redraw at0x1a024 (TBZ -> B0x1a084). Charger SHA256 c09e85b757f2fda950caa2101020bce24fa8f922b3a40b90811fd0d11efadb2a; paired with no-percent frontend v0.2. This is original OOS charger binary plus bounded patch, not an AOSP-recompiled frontend. Exact ZIPs archived in temp3/稳定安装/01-当前启用-Magisk; source and rollback under adjacent source/old-version folders. ROM solidification pending; no ROM tree changed. See reports/charger-first-secondary-redraw-2026-12-06.md for evidence and artifact hashes.

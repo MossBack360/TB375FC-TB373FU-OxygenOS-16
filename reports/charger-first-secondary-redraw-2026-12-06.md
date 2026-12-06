@@ -28,3 +28,13 @@ Source patch/charger_drm_force/build_skip_secondary_blank_v0_8.py validates ELF6
 Artifact out/charger-skip-secondary-first-blank-v0.8-2026-12-06/fixo-charger-skip-secondary-first-blank-v0.8-test.zip SHA256 a196df1775ed2c160596cded330e8f2fc0999aa19a65f03e043129d376240134. Patched charger SHA256 c09e85b757f2fda950caa2101020bce24fa8f922b3a40b90811fd0d11efadb2a. llvm-objdump confirms B0x1a084. No device operation performed; ADB absent during analysis.
 
 Next: owner normal boot; install same-IDv0.8, reboot and verify mounted charger hash. Physical test: first blank must not flash empty frame; repeated Power wake/blank remain correct. If successful, runtime A/B supports this branch as the artifact source, but does not prove which backend/driver mapping caused it. Roll back exact v0.7 ZIP if blank/wake regresses. Do not add to stable/ROM tree until accepted.
+## v0.8 installed; normal boot verified
+
+Owner explicitly authorized flashing the prepared trial. Preflight live charger matched v0.7 ca444a23..., frontend v0.2. Installed v0.8 same Magisk module ID and rebooted. sys.boot_completed=1, SystemUI PID2341, Launcher PID2689. Mounted charger SHA256 c09e85b757f2fda950caa2101020bce24fa8f922b3a40b90811fd0d11efadb2a, module versionCode8, no disable marker. No-percentage6-frame product animation remains mounted. Restored debug.fixo.recents.uniformcorner=1 after reboot. Actual off-mode first blank / repeated Power wake test pending. No stable or ROM-tree replacement yet.
+## Owner accepted v0.8 — 2026-12-06
+
+Owner reported "非常成功" after the requested off-mode comparison. Mark the first-only empty-battery redraw fix as physically confirmed. It supports the first-only secondary-display cleanup block as the source of the visible flash; exact connector/DRM mapping still not established. Do not infer a new all-scenarios charging/battery HAL validation.
+
+Confirmed installed combination: charger skip-secondary v0.8 + no-percentage frontend v0.2, with existing v0.7 watcher logic preserved in v0.8. Both exact ZIPs copied into temp3/稳定安装/01-当前启用-Magisk. Source archived in 03-ROM固化源码-勿刷入/charger-confirmed-v0.8; original v0.7 and frontend v0.1 ZIPs in 04-旧版本-勿刷入/charger-before-v0.8. Preserve these originals.
+
+Solidification is still pending. No partition, ROM tree or init_boot modified during this repair. Integrate the exact patched charger, helper and no-percent resource config later; translate module post-fs watcher to validated native-init paths/domain rather than blindly copying a Magisk-context script. Recheck service timing, SELinux and first blank after ROM integration.
