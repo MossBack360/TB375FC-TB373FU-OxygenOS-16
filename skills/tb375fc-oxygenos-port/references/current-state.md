@@ -92,3 +92,7 @@ The pre-AI clean-flash-derived baseline totaled 15 active module IDs. The owner-
 ## Immediate continuation rule
 
 Preserve the 12-module 2026-09-14 base plus launcher-corner v1.1-test, smart-refresh v0.3, and camera-safe v2.0 before any new experiment. Check both presence and the Magisk `disable` marker. Install large Settings/global-app payloads first, reboot and let package scanning settle, then install SystemUI v0.5 alone; this avoids its 30-second stability guard observing unrelated first-boot restarts.
+
+
+## 2026-12-06 full-screen volume background trial
+Owner confirmed expanded volume background corners visually correct after installing io.github.mossback360.volumecorner v0.1-test and restarting SystemUI. Background-only hook reads current ro.oplus.display.rc.size=26,26,26,26; SystemUI APK unchanged. Independent hook-hit log and full reboot regression still pending; no ROM-tree staging. Source patch/volume-fullscreen-corner; archive temp4/volume-fullscreen-corner-v0.1. See reports/volume-fullscreen-corner-2026-12-06.md. Dolby work paused by owner; its v0.1 trial remains installed, GEQ restored, audible processing unconfirmed. HFP bridge unchanged.

@@ -61,3 +61,7 @@ The `modules-2026-09-14` release contains only new or version-changed assets: Se
 ## Replacement-module invariant
 
 `fixo_fullscreen_caption` is the only active SystemUI payload owner. `fixo_settings_confirmed` is the only active Settings payload owner. Extend those module IDs as upgrades; never activate competing bind mounts for either APK.
+
+
+## 2026-12-06 full-screen volume background trial
+Owner confirmed expanded volume background corners visually correct after installing io.github.mossback360.volumecorner v0.1-test and restarting SystemUI. Background-only hook reads current ro.oplus.display.rc.size=26,26,26,26; SystemUI APK unchanged. Independent hook-hit log and full reboot regression still pending; no ROM-tree staging. Source patch/volume-fullscreen-corner; archive temp4/volume-fullscreen-corner-v0.1. See reports/volume-fullscreen-corner-2026-12-06.md. Dolby work paused by owner; its v0.1 trial remains installed, GEQ restored, audible processing unconfirmed. HFP bridge unchanged.

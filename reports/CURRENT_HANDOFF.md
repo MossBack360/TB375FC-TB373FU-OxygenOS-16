@@ -258,3 +258,7 @@ For the owner's bank test, the ANCS title matched one `com.android.bluetooth.pba
 
 ## v0.8 confirmed and saved to temp4
 The owner confirmed the `GY` nickname case works with v0.8. This validates the newly added nickname lookup plus selection of the PBAP contact's marked primary number for a two-number contact. The APK and a Git-source archive were copied to `E:/工程/github/xiaoxin Oxygen/temp4/iphone-sms-contact-hook-v0.8/`; `README.md` records SHA-256 and limitations. No periodic Google Messages private-database rewrite is installed. This is a runtime LSPosed patch and has not yet been integrated into the ROM image.
+
+
+## 2026-12-06 full-screen volume background trial
+Owner confirmed expanded volume background corners visually correct after installing io.github.mossback360.volumecorner v0.1-test and restarting SystemUI. Background-only hook reads current ro.oplus.display.rc.size=26,26,26,26; SystemUI APK unchanged. Independent hook-hit log and full reboot regression still pending; no ROM-tree staging. Source patch/volume-fullscreen-corner; archive temp4/volume-fullscreen-corner-v0.1. See reports/volume-fullscreen-corner-2026-12-06.md. Dolby work paused by owner; its v0.1 trial remains installed, GEQ restored, audible processing unconfirmed. HFP bridge unchanged.
