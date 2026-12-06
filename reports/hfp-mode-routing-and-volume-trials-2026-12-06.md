@@ -15,6 +15,8 @@ v0.5 keeps framework mode2 but maps mode2 to0 inside the HAL during HFP. It uses
 MEDIA playback and fixed AudioTrack volume0.35, without later software PCM gain
 or codec-ready gating. This is an exact recovery of the previously heard build,
 not a combined successor. New audible verification after rollback is pending.
+The owner subsequently reported that the exact rollback was still silent.
+Restoring package hashes did not reproduce the earlier audible runtime state.
 The superseded v0.10 payload and logs were backed up in the module before
 replacement. Stop the earlier mode3 test; subsequent tests refer to v0.5.
 
@@ -23,6 +25,23 @@ speech was heard but volume was already irregular. v0.7 and later then changed
 gain and lifecycle behavior. No single later change has been proven to explain
 all silence reports; do not state that PCM counters alone establish a working
 render path.
+
+### Runtime preconditions under investigation
+
+The earlier audible v0.5 test reused an already-connected, previously audible
+v0.3 HFP call and manually sent `hfp_enable=true`; it was not a verified fresh
+call startup. v0.3 had used global mode0. Its preserved teardown log also shows
+MODE=2/BRIDGE_STOPPED before v0.5 installation, so it is not established that
+the initial v0.5 test simply inherited global mode0. Do not claim that as a
+confirmed cause. Codec, hardware-route and AudioPolicy transition state remain
+possible differences.
+
+During a new active v0.5 call, verified BRIDGE_STARTED and actual AudioPolicy
+IN_CALL, then manually called AudioSystem.setPhoneState(0,1000) without changing
+files or volume. AudioPolicy now reports NORMAL. Owner hearing result pending;
+keep the same call for the next comparison and do not force2 after it ends.
+The installed package remains exact v0.5, so its next automatic startup still
+requests mode2. This is a transient diagnostic, not another installed patch.
 
 ## Owner reports and scope
 

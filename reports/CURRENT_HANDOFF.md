@@ -299,3 +299,7 @@ See reports/hfp-mode-routing-and-volume-trials-2026-12-06.md and reports/hfp-mod
 
 ## 2026-12-06 owner-requested exact HFP v0.5 recovery
 Supersedes the v0.10-pending entry above. Restored exact v0.5-standard-mode-test ZIP c6ca8208f69ce050060cdcc7d94ef59cd2b8de11e0f390f6fa7af9d260fd4a06. All six deployed payload hashes match it; JAR36899e72f0a83219605a27462d57a8241b967d2696319a113482c80b4156c6fc. Original MEDIA usage and fixed AudioTrack0.35, framework mode2/HAL-only conversion; no later PCM gain/readiness changes merged. Cleared persist.fixo.hfp_mode3_trial. One helper/monitor armed, idle AudioPolicy NORMAL, HAL19992. Exact rollback complete; owner hearing recheck pending. Keep later versions experimental, and do not resume the superseded mode3 test. See reports/hfp-mode-routing-and-volume-trials-2026-12-06.md.
+
+
+### Exact v0.5 rollback did not reproduce sound
+Owner reported silence after exact v0.5 restore. Earlier audible v0.5 reused an already-audible warm v0.3 HFP call plus manual hfp_enable=true, not a fresh-call validation. Preserved v0.3 log also shows MODE=2 at teardown, so missing global0 is only a hypothesis, not a proven explanation. On a new active v0.5 call, manually changed actual AudioPolicy IN_CALL to NORMAL via AudioSystem.setPhoneState(0,1000), without file/volume changes. Owner hearing result pending. Do not switch2 after the call has ended. Installed v0.5 still requests2 on next startup; mode3 property remains cleared. See latest report.

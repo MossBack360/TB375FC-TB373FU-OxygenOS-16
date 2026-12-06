@@ -3,7 +3,8 @@
 Latest device state: exact v0.5 restored at the owner's request, with its
 original MEDIA playback, fixed AudioTrack0.35 and HAL-only mode conversion.
 The mode3 trial property is cleared. No later gain/readiness changes were
-merged into the restored package. Post-rollback hearing test is pending.
+merged into the restored package. Owner reported silence after rollback;
+the earlier audible warm-call runtime is not yet reproduced. See the report.
 
 The root `HfpAutoBridge.java` is the preserved owner-confirmed v0.2 source.
 Its previous all-zero working copy was recovered from the original successful
