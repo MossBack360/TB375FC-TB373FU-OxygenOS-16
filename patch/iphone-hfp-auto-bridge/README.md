@@ -1,5 +1,10 @@
 # HFP automatic bridge experiments
 
+Latest device state: exact v0.5 restored at the owner's request, with its
+original MEDIA playback, fixed AudioTrack0.35 and HAL-only mode conversion.
+The mode3 trial property is cleared. No later gain/readiness changes were
+merged into the restored package. Post-rollback hearing test is pending.
+
 The root `HfpAutoBridge.java` is the preserved owner-confirmed v0.2 source.
 Its previous all-zero working copy was recovered from the original successful
 local build on 2026-12-06; the zero copy is retained in ignored diagnostics.
@@ -27,8 +32,8 @@ packages are not committed. Original packages are in ignored
   codec event can start a stopped session. Unsupported narrowband codecs are
   rejected rather than fed into mSBC. Owner still reported silence; not stable.
 - v0.10: clean HAL0-to3 transition and VOICE_COMMUNICATION, with the existing
-  Telecom mode3 trial Hook temporarily enabled. Fresh-call validation pending.
-  Clear `persist.fixo.hfp_mode3_trial` on rollback. See the dated report.
+  Telecom mode3 trial Hook temporarily enabled. Superseded by owner-requested
+  exact v0.5 recovery; the mode3 property is now cleared. Not stable.
 
 `build_variant.py` requires the exact preserved v0.2 ZIP (SHA pinned in script),
 Android SDK JAR, javac and d8. It creates a new output directory and runs the

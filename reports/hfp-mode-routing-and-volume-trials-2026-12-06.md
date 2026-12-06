@@ -1,5 +1,29 @@
 # HFP mode, lifecycle and volume trials — 2026-12-06
 
+## Latest state: exact v0.5 restored
+
+The owner requested returning to the mode2-audible state before volume-link
+experiments. Restored the exact preserved v0.5 ZIP, SHA-256
+`c6ca8208f69ce050060cdcc7d94ef59cd2b8de11e0f390f6fa7af9d260fd4a06`.
+All six deployed payload hashes (JAR, monitor JS, codec JS, service, metadata,
+Frida executable) match that ZIP. JAR SHA-256 is
+`36899e72f0a83219605a27462d57a8241b967d2696319a113482c80b4156c6fc`.
+`persist.fixo.hfp_mode3_trial` is cleared. One Java helper and one native monitor
+are armed; the idle AudioPolicy mode is NORMAL. HAL PID19992 is unchanged.
+
+v0.5 keeps framework mode2 but maps mode2 to0 inside the HAL during HFP. It uses
+MEDIA playback and fixed AudioTrack volume0.35, without later software PCM gain
+or codec-ready gating. This is an exact recovery of the previously heard build,
+not a combined successor. New audible verification after rollback is pending.
+The superseded v0.10 payload and logs were backed up in the module before
+replacement. Stop the earlier mode3 test; subsequent tests refer to v0.5.
+
+The change sequence matters: v0.6 first switched MEDIA to VOICE_COMMUNICATION;
+speech was heard but volume was already irregular. v0.7 and later then changed
+gain and lifecycle behavior. No single later change has been proven to explain
+all silence reports; do not state that PCM counters alone establish a working
+render path.
+
 ## Owner reports and scope
 
 The owner has independently tested Discord on the tablet. New failures concern
@@ -47,9 +71,9 @@ routing cannot be declared unaffected. The media player did not consume
    trial cleanup briefly left old injectors; these were explicitly stopped
    before rearming a single monitor. Do not overlap native mode-hook monitors.
 
-## Current experiment
+## Superseded mode3 experiment
 
-v0.10-clean-mode3-test is installed under `fixo_hfp_pcm_bridge`; mode3 is requested
+v0.10-clean-mode3-test was installed under `fixo_hfp_pcm_bridge`; mode3 is requested
 after the HFP monitor first clears the HAL to mode0. Playback uses
 VOICE_COMMUNICATION with explicit PCM gain. The pre-existing system Hook's
 `persist.fixo.hfp_mode3_trial` was temporarily enabled, translating Telecom's
