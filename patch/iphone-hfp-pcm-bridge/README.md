@@ -1,5 +1,11 @@
 # Experimental iPhone HFP downlink bridge
 
+## Duplex test confirmed
+
+The owner subsequently confirmed clear microphone uplink in a 12-second test. `HfpPcmDuplex.java` adds 16kHz/mono MIC AudioRecord and writes it over the same local Unix socket. `trial_btcvsd_duplex.py` adds Lenovo TX_Begin(0,16000,1), TX mSBC processing of 240-byte PCM chunks into 60-byte packets, and BTCVSD playback writes. Measured 1575 encoded/written TX frames, mic RMS388.74/peak5384. Both Tx/Rx IRQ Received=1 and Timeout=0; original NB/Bypass restored. Downlink was active during the test, but the user was asked specifically to verify microphone output, and confirmed it clearly audible to the other party. This remains a bounded prototype; automatic start/stop and prolonged duplex/echo testing are still required.
+
+The Java helper printed MIC_BYTES=380640 and MIC_STOP=IOException on socket closure; the shell later reported Killed. Investigate helper termination and robust resource cleanup before considering it production-ready. No call audio was saved.
+
 Owner confirmed audible iPhone call speech on TB375FC/OxygenOS v8, 2026-12-06. This preserves the successful 12-second experiment, not an automatically running or complete call-audio fix.
 
 Path: stock BTCVSD card0/device85 capture, WB/BYPASS=0 → Lenovo AudioBTCVSDControl mSBC processing → local abstract Unix socket `fixo_hfp_pcm` → Java AudioTrack, 16kHz mono S16_LE. Transient AudioSystem phone mode NORMAL permits speaker playback; mode must be restored to the current AudioService owner mode afterwards. The stock kernel/vendor library remain unchanged.
