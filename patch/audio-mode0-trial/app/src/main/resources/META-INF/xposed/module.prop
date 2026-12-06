@@ -1,0 +1,10 @@
+name=TB375FC Audio Mode 0 Trial
+id=fixo_audio_mode0_trial
+version=0.1
+versionCode=1
+author=MossBack360
+description=Temporary opt-in Telecom mode 2 to 0 experiment for iPhone HFP call output.
+minApiVersion=102
+targetApiVersion=102
+staticScope=true
+exceptionMode=protective
