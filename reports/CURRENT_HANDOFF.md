@@ -1,5 +1,9 @@
 # TB375FC OxygenOS port handoff
 
+## 2026-12-06 full OxygenOS v8 return package
+
+The owner found iPhone call audio unavailable on the comparable ColorOS port too, so HFP audio work is paused. The current 13 Magisk modules and three custom LSPosed APKs/config were backed up to `C:/Users/GY/Documents/GitHub/temp/module-backup-2026-12-06-before-coloros/`. The OxygenOS v8 full-return SP Flash Tool package is at `temp3/OxygenOS_16.0.5_TB373FU_TB375FC_v2/v8-build/full-return-2026-12-06/`. It selects 27 A-slot partitions and excludes preloader, userdata, efuse, lenovocust, and lenovoraw. Static verification passed; device boot after full flash is pending. See `reports/rom-v8-full-return-2026-12-06.md`.
+
 ## 2026-11-17 attention long-uptime fix trial
 
 Module 13 `fixo_attention_asi` v0.3 is installed and active. It corrects the mixed-clock timeout calculation that stopped checks after deep sleep. Post-reboot ASI face/gaze detection and `PowerManager.userActivity()` succeeded in logs; the owner confirmed physical keep-awake behavior. Its ZIP is in `temp3/稳定安装/01-当前启用-Magisk`; v0.2 is in `04-旧版本-勿刷入`. The corrected script is staged into the unpacked v5 ROM tree with the exact old script backed up. No v5 image rebuilt/flashed. ZIP hashes and evidence: `reports/wake-attention-virtualcomm-triage-2026-11-16.md`.
