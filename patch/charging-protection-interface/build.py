@@ -1,4 +1,4 @@
-锘縡rom pathlib import Path
+from pathlib import Path
 import os,subprocess,zipfile,hashlib,shutil
 source=Path(__file__).resolve().parent;w=source/'build';w.mkdir(exist_ok=True);shutil.copy2(source/'ChargeProtectionBridge.java',w/'ChargeProtectionBridge.java');j=Path(r'C:\Program Files\Android\Android Studio\jbr\bin');c=w/'classes';c.mkdir(exist_ok=True)
 for old in c.glob('*.class'):old.unlink()
