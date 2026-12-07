@@ -1,5 +1,9 @@
 # Patch catalog
 
+## 2026-12-07 v9 runtime trial v0.2
+
+Module fixo_v9_native_runtime_trial v0.2-test ZIP SHA256 adb305a63baf0528e874f7edb035b940e29d8bac52796ae6c2753822d14b77bb. Tested exact live permission `allow shell zygote_exec file entrypoint`; native speaker and wake services running after reboot. Wake log relocated to /data/misc/fixo; supervisor tracks its own child. Owner confirmed physical behavior with preceding temporary Magisk-context launch; post-reboot native physical check pending. v0.1 RC replacement attempt superseded due init parse timing. Archive/source in temp4/v9-runtime-test-2026-12-07, report reports/v9-runtime-repair-2026-12-07.md. Disable module and reboot to restore v9; images untouched.
+
 Generated ZIP/APK artifacts under `out/` are local and intentionally ignored by Git. Source scripts and module trees under `patch/`, `hall/`, and `hall-v2/` are the durable record. Verify checksums before installation.
 
 ## Current confirmed set — 2026-09-14

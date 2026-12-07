@@ -1,5 +1,11 @@
 # TB375FC OxygenOS port handoff
 
+## 2026-12-07 v9 runtime startup repair in progress
+
+Owner confirmed speaker rotation and lift wake work after temporary helper launch. Exact v2.4 speaker JAR and v0.2 wake DEX were already in v9; native failures were shell/zygote_exec entrypoint denial and unwritable wake log under /data/local/tmp. Reversible module fixo_v9_native_runtime_trial v0.2-test is installed. After a second reboot sys.boot_completed=1, both init services running, speaker app_process PID3959 and shell-domain wake PID4105; SystemUI PID2249 stable. v0.1 RC-only experiment was ineffective because module RC mount occurred after init parse; preserve as superseded. No v9 image/package changes.
+
+Current Settings donor APK still uses Secure.wake_gesture_enabled in LiftToWakePreferenceController; native backend uses Global.ambient_tilt_to_wake. A bounded classes5.dex patch is built, not installed. Hidden Portrait Orientation Lock controls auto-rotation with opposite title semantics; preserve hidden entrance. Charger matches confirmed v0.8 but off-mode watcher policy/lifecycle needs diagnosis. Performance backend was actually triggered by owner UI: MTK HAL Mode::FIXED_PERFORMANCE:1. Owner reports first power-saving click only changes dark theme, second selects mode; needs reproduction. HFP/Dolby remain paused. See reports/v9-runtime-repair-2026-12-07.md and temp4/v9-runtime-test-2026-12-07. Next: verify native physical behavior, finish Settings linkage/title, charger blanking and first-click power-saving before iPhone work.
+
 ## 2026-12-06 full OxygenOS v8 return package
 
 The owner found iPhone call audio unavailable on the comparable ColorOS port too, so HFP audio work is paused. The current 13 Magisk modules and three custom LSPosed APKs/config were backed up to `C:/Users/GY/Documents/GitHub/temp/module-backup-2026-12-06-before-coloros/`. The OxygenOS v8 full-return SP Flash Tool package is at `temp3/OxygenOS_16.0.5_TB373FU_TB375FC_v2/v8-build/full-return-2026-12-06/`. It selects 27 A-slot partitions and excludes preloader, userdata, efuse, lenovocust, and lenovoraw. Static verification passed; device boot after full flash is pending. See `reports/rom-v8-full-return-2026-12-06.md`.

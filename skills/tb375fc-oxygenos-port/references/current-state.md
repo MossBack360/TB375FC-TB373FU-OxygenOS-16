@@ -1,5 +1,9 @@
 # Current state — 2026-09-14
 
+## 2026-12-07 v9 native startup trial
+
+Owner confirmed temporary speaker rotation/lift wake repair. Module fixo_v9_native_runtime_trial v0.2-test now supplies exact shell zygote_exec entrypoint permission plus root-owned wake logging and owned-child supervision. Both native services are running after reboot; current helper payloads remain byte-identical to v9. Native physical regression pending. Settings lift linkage was lost in signed donor replacement; bounded DEX candidate built but not installed. Performance UI reached MTK FIXED_PERFORMANCE:1. Charger off-mode blanking and first-click power-saving UI remain open. No v9 package changes; HFP/Dolby paused. See reports/v9-runtime-repair-2026-12-07.md.
+
 ## Device and ROM
 
 - Lenovo Xiaoxin Pad Pro 2025, hardware code `TB375FC`, MediaTek MT6897/Dimensity 8300 family.
