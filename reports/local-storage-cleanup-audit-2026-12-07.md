@@ -137,3 +137,26 @@ C 盘 temp 合计约 57.59 GiB；E 盘 fixO/work 约 80.64 GiB。
 
 ## OPSynergy 多份反编译的核对
 5 个目录各有 12,392 个文件，但总字节数不同，已经不能认定为逐字节重复。可能含反编译器格式/生成名称差异，也可能是代码版本差异。完整逐小文件哈希耗时较长，本次浅盘点已停止该项，不据此自动删除。先保留 OPSynergy-current-jadx；其他四份可在保留原 APK 后作为第二批复核：opsyn-decomp-20261205、OPSynergy-src-20261205、OPSynergy-v7-jadx、OPSynergy-v7-src。
+
+## 追加：更早的遗留目录与 C 盘 fixO
+
+### C:\Users\GY\Documents\GitHub\fixO
+这不是当前工程、不是链接，也没有 .git；目前只剩 out 和 work。
+- out/solidify-confirmed-fixes-2026-09-10/erofs_system_ext 和 erofs_test_product 是早期 EROFS 打包试验残留；E 盘当前工程还留有对应阶段的包、镜像和记录。
+- work/zui-17.5-super/system_ext-files 是原厂 ROM 解包残留，按用户要求暂留。
+- 三个底层分区目录都有 Windows 拒绝读取的 ACL，WSL root 同样不能读。本次没有改 ACL。盘点得到的 0 字节只是“可读取部分为零”，绝不代表目录为空或不存在唯一文件。
+- 因此它不再需要作为源码工程保留，但暂不把整个 C fixO 列为可直接删除；应先确认其中解包内容在 E 盘有完整副本。
+
+### E:\工程\github\xiaoxin Oxygen\fixOxygen\work
+这是更早一轮工作目录，约 3.63 GiB，包含 settings、device-framework、device-services、framework、oplus-framework、sig-bypass、assemble、verify、verify-fw、fp-input。
+settings 有 apktool.yml 和 smali_classes*，device-services 也是 smali 反编译，属于旧产物，不是完整 ROM 解包树。若不再维护早期方案，可在保留 fixOxygen/patch、fixOxygen/out、fixOxygen/extract 后清理这些 work 子目录。旧脚本若再次使用，需要重新反编译/生成对应输入；独有手工 smali 修改应先归档。
+
+### E:\工程\github\xiaoxin Oxygen\temp
+确认 26 个顶层目录具有 apktool.yml 或 JADX sources/resources 结构，属于早期反编译/工作副本。主要包括：
+- zui-settings-10.057-decoded、fixo-settings-app、fixo-settings-built-decoded、memory-settings-20260912。
+- oxygen-services-20260912-smali、oxygen-oplus-services-20260912-smali、oxygen-SettingsProvider-20260912-smali。
+- opd2514-systemui-smali、opd2514-aimemory-*、opd2514-aipaint-*、opd2514-dmp-decoded。
+- ums-current-decoded、ums-current-smali、breeno-touch-16.5.8-decoded、soundrecorder-live-16.14.18-20260913-decoded。
+- 旧 wake-gesture/framework 验证目录。
+这些不属于本轮 v9 活动输入，作为第二批旧方案候选；完整绝对路径在 early-decompile-candidates.csv。尚未逐一核对独有手工修改，不能将“旧”直接等同于“完全重复”。
+特别不要连同 temp/opd2514-system-ext-all、opd2514-my-product-*、opd2514-my-stock-* 等 ROM 提取内容一起删。
