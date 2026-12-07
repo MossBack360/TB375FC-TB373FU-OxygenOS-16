@@ -1,4 +1,5 @@
 """Bounded raw DEX lift-controller repair for the exact live v9 Settings."""
+raise SystemExit('ABANDONED: new string breaks sorted DEX IDs. Use rebuild_lift_dex.py; never install this raw candidate.')
 from pathlib import Path
 import sys, struct, hashlib, json
 from zipfile import ZipFile

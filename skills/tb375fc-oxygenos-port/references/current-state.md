@@ -1,5 +1,9 @@
 # Current state — 2026-09-14
 
+## 2026-12-07 postboot Settings/PBAP modules
+
+Settings v9.2-test and dedicated PBAP v0.2-test installed and rebooted: exact mounted hashes verified, Settings/Bluetooth/SystemUI stable. Owner confirmed397 imported iPhone contacts; reboot imported397 again without visible duplication. PBAP v0.2 retains deleted cache rows; v0.3 cleanup candidate untested. Settings first raw-Dex test failed, rolled back and blocked; reassembled classes5 successor opens normally, hidden switch physical test pending. Charger test not installed. Active iPhone call observed, so further Bluetooth/reboot tests deferred. No v9 image changes and no HFP/Dolby experiments resumed. See reports/v9-runtime-repair-2026-12-07.md.
+
 ## 2026-12-07 v9 native startup trial
 
 Owner confirmed temporary speaker rotation/lift wake repair. Module fixo_v9_native_runtime_trial v0.2-test now supplies exact shell zygote_exec entrypoint permission plus root-owned wake logging and owned-child supervision. Both native services are running after reboot; current helper payloads remain byte-identical to v9. Native physical regression pending. Settings lift linkage was lost in signed donor replacement; bounded DEX candidate built but not installed. Performance UI reached MTK FIXED_PERFORMANCE:1. Charger off-mode blanking and first-click power-saving UI remain open. No v9 package changes; HFP/Dolby paused. See reports/v9-runtime-repair-2026-12-07.md.

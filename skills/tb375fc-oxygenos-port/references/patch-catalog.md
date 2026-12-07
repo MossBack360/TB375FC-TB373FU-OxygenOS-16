@@ -1,5 +1,9 @@
 # Patch catalog
 
+## 2026-12-07 Settings and PBAP postboot successors
+
+fixo_settings_confirmed v9.2-test ZIP8f2858d7856d7af4ae6fb431d0330600da323e52613813963546e010776d95de, mounted APK94a8f295d98f5c6f77c13f9e4a58baf0a349d6188b40abefcb1882b7dae4ed99. fixo_v9_pbap_client v0.2-test ZIP92ade8b87a21ce1968d731331358dbf71ac84178e633898b5c677d145d3f1de2, mounted APKb71e61628978dadde9446adc141c96c6fad775fb406d3048b8920e35aedf77c1. Both reboot tested. Owner confirmed397 contacts; postboot397 again. PBAP visible dedup works in this test, deleted-cache-row cleanup v0.3 remains untested. Settings raw-Dex candidate abandoned (unsorted string IDs); use reassembled classes5 successor only. Source patch/v9-runtime-repair, full report reports/v9-runtime-repair-2026-12-07.md. Charger policy-only test remains uninstalled. Disable corresponding module and reboot for rollback.
+
 ## 2026-12-07 v9 runtime trial v0.2
 
 Module fixo_v9_native_runtime_trial v0.2-test ZIP SHA256 adb305a63baf0528e874f7edb035b940e29d8bac52796ae6c2753822d14b77bb. Tested exact live permission `allow shell zygote_exec file entrypoint`; native speaker and wake services running after reboot. Wake log relocated to /data/misc/fixo; supervisor tracks its own child. Owner confirmed physical behavior with preceding temporary Magisk-context launch; post-reboot native physical check pending. v0.1 RC replacement attempt superseded due init parse timing. Archive/source in temp4/v9-runtime-test-2026-12-07, report reports/v9-runtime-repair-2026-12-07.md. Disable module and reboot to restore v9; images untouched.

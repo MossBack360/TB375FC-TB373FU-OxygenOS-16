@@ -1,5 +1,11 @@
 # TB375FC OxygenOS port handoff
 
+## 2026-12-07 Settings and iPhone phonebook continuation
+
+Installed postboot Settings fixo_settings_confirmed v9.2-test and dedicated fixo_v9_pbap_client v0.2-test. Reboot verified exact mounted APK hashes 94a8f295... / b71e6162..., boot_completed=1, Settings PID2800, Bluetooth PID8266 and SystemUI PID2244 stable; native rotation/wake remain running. Settings first raw-Dex experiment failed sorted string IDs and was rolled back; current successor reassembles classes5 only and opens normally. Hidden auto-rotation title corrected, lift UI now targets Global ambient_tilt_to_wake; physical switch regression pending owner.
+
+PBAP Client enable property was missing. Runtime true plus iphone=0 imported397 standard contacts and owner confirmed normal visibility. PBAP-only native refresh cleanup handles exactly the current pbapsink account; after reboot another397 records imported, without794 visible duplicates. Current v0.2 leaves397 soft-deleted cache tombstones (794 total rows); a v0.3 syncadapter-delete DEX candidate is built but NOT installed/tested. Preserve current active iPhone call; do not restart Bluetooth or reboot during it. Charger policy-only candidate is built but not installed; off-mode observation still pending. Power-save first-click issue diagnosed: Battery app changes theme before calling PowerManager and ignores charging-time rejection; no Battery APK change. Report reports/v9-runtime-repair-2026-12-07.md, source patch/v9-runtime-repair, artifacts temp4/v9-runtime-test-2026-12-07. v9 images untouched; HFP/Dolby still paused.
+
 ## 2026-12-07 v9 runtime startup repair in progress
 
 Owner confirmed speaker rotation and lift wake work after temporary helper launch. Exact v2.4 speaker JAR and v0.2 wake DEX were already in v9; native failures were shell/zygote_exec entrypoint denial and unwritable wake log under /data/local/tmp. Reversible module fixo_v9_native_runtime_trial v0.2-test is installed. After a second reboot sys.boot_completed=1, both init services running, speaker app_process PID3959 and shell-domain wake PID4105; SystemUI PID2249 stable. v0.1 RC-only experiment was ineffective because module RC mount occurred after init parse; preserve as superseded. No v9 image/package changes.
