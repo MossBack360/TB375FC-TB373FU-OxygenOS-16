@@ -8,7 +8,7 @@ Lenovo TB375FC / TB373FU — OxygenOS 16 v9 完整测试包
 
 分区与内核
 - super 物理大小仍为 9 GiB，只重新分配其内部逻辑分区；未改 GPT、preloader 或硬件分区边界。
-- 除 super 外，正常刷入的镜像沿用 v8 完整返回包，未替换内核、未升级 init_boot 中的 Magisk。
+- 后续构建除 super 外沿用 v9 原版 init_boot 完整包；不默认替换内核或修补 Magisk。
 - optional-kernel 内的 ZIP 仍是另行安装的可选内核，不参与默认烧录。
 
 v9 主要合并内容

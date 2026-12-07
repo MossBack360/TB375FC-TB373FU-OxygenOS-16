@@ -26,7 +26,7 @@ def main():
     for part in ['system_a', 'system_ext_a', 'product_a', 'vendor_a',
                  'system_dlkm_a', 'vendor_dlkm_a', 'odm_dlkm_a']:
         source = (root / 'rebuilt' if part in {'system_a', 'system_ext_a', 'product_a'}
-                  else root.parent / 'v3/super-unpacked') / (part + '.img')
+                  else root / 'base-inputs') / (part + '.img')
         expected[part] = source
     active = {p['name']: int(p.get('size', 0)) for p in layout['partitions'] if int(p.get('size', 0))}
     assert active == {part: path.stat().st_size for part, path in expected.items()}, active

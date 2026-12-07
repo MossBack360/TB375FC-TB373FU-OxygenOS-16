@@ -90,3 +90,6 @@ ROM 主目录：
 7. 更新 CURRENT_HANDOFF、对应报告和补丁目录，明确已验证/未验证、原生/可选组件。Git 只保存源码、脚本和记录，不提交固件、APK、镜像、私钥或原始私人日志。
 
 最终给用户完整包和已解压目录的绝对路径，说明默认烧录范围、可选模块、剩余问题及回退方法，不把“完成打包”写成“所有功能验证通过”。
+
+## 2026-12-07 v9 workspace consolidated
+ROM root now holds only v9-build plus README. Active stock-initboot package/ZIP unchanged. Actual tools in v9-build/tools-native, original vendor/DLKM hardlinks in base-inputs, root image/tool moved into v9-build/original-v2-reference. Current scripts no longer require Windows v3/v7/v8 directories. Old versions, obsolete Magisk-initboot package and sparse intermediates moved to E:/OxygenOS_legacy_archives/ROM-before-v9-20261207; not deleted or compressed. Automatic review blocked initial old-link deletion; manual admin delete script provided in archive parent, not executed. See reports/rom-v9-workspace-consolidation-2026-12-07.md. Persistent WSL and C temp/v9-solidification inputs still required; historical stage_v9 cannot be rerun over current tree.

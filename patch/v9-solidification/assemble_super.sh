@@ -1,11 +1,11 @@
 #!/bin/bash
 set -euo pipefail
 root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-original="$root/../v3/super-unpacked"
+original="$root/base-inputs"
 output="$root/rebuilt/super-v9.sparse.img"
 raw="$root/package/image/super.img"
 work=/home/gy/fixo-rom/v9-super-assembly-20261207
-export LD_LIBRARY_PATH="$root/tools"
+export LD_LIBRARY_PATH="$root/tools-native"
 [[ ! -e "$output" && ! -e "$raw" ]] || {
     echo 'Refusing to overwrite an existing super build' >&2
     exit 1
@@ -38,7 +38,7 @@ done
 for part in system_b system_ext_b product_b vendor_b system_dlkm_b vendor_dlkm_b odm_dlkm_b; do
     args+=(--partition "$part:readonly:0:main_b")
 done
-"$root/tools/lpmake" "${args[@]}" >"$root/rebuilt/lpmake.log" 2>&1
+"$root/tools-native/lpmake" "${args[@]}" >"$root/rebuilt/lpmake.log" 2>&1
 simg2img "$work/super.sparse.img" "$work/super.img"
 cp "$work/super.sparse.img" "$output"
 cp "$work/super.img" "$raw"

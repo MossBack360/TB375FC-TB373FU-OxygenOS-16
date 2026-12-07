@@ -24,7 +24,7 @@ def main():
     parser.add_argument('--charging-module', type=Path, required=True)
     parser.add_argument('--fastcharge-hook', type=Path, required=True)
     args = parser.parse_args()
-    source = args.rom_root / 'v8-build/full-return-2026-12-06'
+    source = args.rom_root / 'v9-build/full-package-2026-12-07-stock-initboot'
     dest = args.rom_root / 'v9-build/full-package-2026-12-06.building'
     assert source.is_dir() and not dest.exists()
 

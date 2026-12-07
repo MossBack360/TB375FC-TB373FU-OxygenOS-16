@@ -2,7 +2,7 @@
 set -euo pipefail
 root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 tree=/home/gy/fixo-rom/v9-stage-20261206
-export LD_LIBRARY_PATH="$root/tools"
+export LD_LIBRARY_PATH="$root/tools-native"
 mkdir -p "$root/rebuilt"
 for part in system_a system_ext_a product_a; do
     [[ ! -e "$root/rebuilt/$part.img" ]] || {
@@ -16,7 +16,7 @@ build() {
     local cfg="$root/filesystems/$part/config"
     local contexts="$cfg/${part}_file_contexts"
     [[ $part != system_a ]] || contexts="$contexts.build-ascii"
-    "$root/tools/mkfs.erofs" -zlz4hc -T 0 -U "$uuid" \
+    "$root/tools-native/mkfs.erofs" -zlz4hc -T 0 -U "$uuid" \
         "--mount-point=/$part" \
         "--fs-config-file=$cfg/${part}_fs_config" \
         "--file-contexts=$contexts" \

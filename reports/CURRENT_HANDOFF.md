@@ -330,3 +330,6 @@ Owner also explicitly resumed HFP planning: first investigate local test-tone pl
 ## 2026-12-07 temp legacy archive status
 72 old C-temp directories archived to E:/OxygenOS_legacy_archives/C-temp-2026-12-07, ZIP4608998983 bytes, full CRC pass. Owner stopped extra source comparison. Automatic review blocked recursive deletion; all72 originals remain. See reports/temp-legacy-archive-2026-12-07.md and archive RESULT.json. Do not claim cleanup complete or bypass the tool rejection. Current v9/HFP/source/ROM trees excluded.
 
+
+## 2026-12-07 v9 workspace consolidated
+ROM root now holds only v9-build plus README. Active stock-initboot package/ZIP unchanged. Actual tools in v9-build/tools-native, original vendor/DLKM hardlinks in base-inputs, root image/tool moved into v9-build/original-v2-reference. Current scripts no longer require Windows v3/v7/v8 directories. Old versions, obsolete Magisk-initboot package and sparse intermediates moved to E:/OxygenOS_legacy_archives/ROM-before-v9-20261207; not deleted or compressed. Automatic review blocked initial old-link deletion; manual admin delete script provided in archive parent, not executed. See reports/rom-v9-workspace-consolidation-2026-12-07.md. Persistent WSL and C temp/v9-solidification inputs still required; historical stage_v9 cannot be rerun over current tree.

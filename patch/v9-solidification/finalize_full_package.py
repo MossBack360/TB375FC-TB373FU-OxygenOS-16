@@ -31,7 +31,7 @@ def main():
     partial = archive.with_suffix('.zip.partial')
     assert building.is_dir() and not final.exists() and not archive.exists() and not partial.exists()
     assert building.resolve().parent == final.resolve().parent == output
-    reference = args.rom_root / 'v8-build/full-return-2026-12-06'
+    reference = args.rom_root / 'v9-build/full-package-2026-12-07-stock-initboot'
     super_image = output / 'package/image/super.img'
     assert super_image.stat().st_size == 9663676416
     expected_super = (output / 'rebuilt/super-v9.sha256').read_text().split()[0]

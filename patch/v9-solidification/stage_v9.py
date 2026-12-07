@@ -12,7 +12,7 @@ assert not TREE.exists(), 'Initial stage requires a new v9 tree; do not overwrit
 subprocess.run(['cp','-al',str(BASE),str(TREE)],check=True)
 for part in ['system_a','system_ext_a','product_a']:
  dest=OUT/'filesystems'/part/'config'
- if not dest.exists():shutil.copytree(ROM/'v8-build/filesystems'/part/'config',dest)
+ if not dest.exists():shutil.copytree(ROM/'v9-build/filesystems'/part/'config',dest)
 manifest=[]
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def put(rel,data,source,mode=None):
