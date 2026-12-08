@@ -1,5 +1,11 @@
 # TB375FC OxygenOS port handoff
 
+## 2026-12-08 热点通过与小窗后台卡片登记（离线）
+
+用户已实测 Wi-Fi 共享通过。原版 OPSynergy 按 android.hardware.telephony 声明切换热点标题，不等同实体基带探测。Settings 不支持小窗按要求只登记、不修；主页面 Manifest 无显式 resizeableActivity=false，具体系统策略待查。
+
+小窗后台卡片现象：左右白色留白、应用画面略高于白色圆角外框，不是重复任务。原版 Launcher SHA5ee1555f 与 v9 定向对照：任务列表、过滤器、PreviewPositionHelper 完全一致，缩略图类只有圆角计算入口不同。原版有非全屏快照缩放/背景绘制逻辑，已查过滤器无“小窗一律隐藏”，但不证明视觉高度不齐正常或所有版本行为一致。统一圆角 helper 没排除小窗，保留其影响作为候选。未操作设备、未改 ROM 树。报告 reports/hotspot-settings-freeform-recents-audit-2026-12-08.md。
+
 ## 2026-12-08 省电点击顺序离线候选（刷机中，未操作平板）
 
 用户要求保留原首次暗色提示和以后自动暗色联动，修复一次点击只变主题的省电问题。确认j5.g.j3已直连PowerManager；缺陷是BatteryModePreference先执行/调度主题且忽略省电请求结果。新fixo_battery_saver_click v0.1-test先检查请求成功，再选中/联动暗色；失败按真实状态刷新。首次提示、偏好、50ms回调和退出恢复保留。仅单类逻辑、APK唯classes2.dex变化；2775类离线比对及DEX/ZIP/对齐/JADX回读通过。v10 Battery哈希与留存基线相同。
