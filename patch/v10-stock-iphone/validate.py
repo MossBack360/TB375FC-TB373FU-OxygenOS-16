@@ -35,6 +35,8 @@ with zipfile.ZipFile(jar) as z:
 # Demonstrate the source baseline and all other existing files remain untouched.
 changes=json.loads((o/'iphone-revert-manifest.json').read_text())
 changed={r['path'] for r in changes}
+if (o/'device-name-manifest.json').exists():
+    changed.update(r['path'] for r in json.loads((o/'device-name-manifest.json').read_text())['changes'])
 checked=0
 for part in t.iterdir():
     if not part.is_dir():continue
