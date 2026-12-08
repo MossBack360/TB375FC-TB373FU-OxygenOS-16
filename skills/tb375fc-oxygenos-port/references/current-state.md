@@ -1,5 +1,9 @@
 # Current state — 2026-09-14
 
+## 2026-12-08 battery-saver click offline candidate
+
+Owner flashing: no device operations performed. Built fixo_battery_saver_click v0.1-test, preserving OEM first prompt/consent, auto-dark preference and recovery. Both enable paths now check PowerManager success before theme/selection; rejection refreshes actual mode. Exact offline v10 source hash verified. Single-class change, onlyclasses2.dex;2775-class semantic comparison and APK/DEX checks pass. NOT installed/tested/staged into v10. Report reports/battery-saver-click-order-2026-12-08.md. Communication repair series remains obsolete.
+
 ## 2026-12-08 communication repair series obsolete / not needed
 
 Owner cancelled contacts and all communication-sharing repair follow-ups. Prior iPhone/PBAP refresh/deleted-cache, HFP and SMS-contact candidates are historical only; do not automatically test, install, solidify or package them. No device/module/data or ROM-tree change was made for this status update. Preserve evidence; use the newer v10 stock-iPhone revert report as offline baseline. Non-communication rotation/wake/Settings/charger work is unaffected. Resume communication repair only on a new explicit owner request.

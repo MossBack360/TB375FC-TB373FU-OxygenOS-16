@@ -1,0 +1,25 @@
+{
+  "source_apk_sha256": "a4060e58a1564cb80e204c1e8a1715ef8a4ac3687b26bee1eb3795a642214e9d",
+  "result_apk_sha256": "6831eee40418b4c084246bf26a13b215927d82d94f20c673b73801db2c070f24",
+  "classes2_sha256": "167e83945f28e5027a404e54b2d8a5b46980c33b2164a74dcfb5d442258d32f0",
+  "zip_sha256": "df7011a79754d584d6bf5eeaf1fb499a75112a797ab4135db618a540546c23ed",
+  "changed_entries": [
+    "classes2.dex"
+  ],
+  "changed_class": "com.oplus.powermanager.fuelgaue.basic.customized.BatteryModePreference",
+  "class_count": 2775,
+  "unchanged_other_classes": 2774,
+  "unchanged_other_classes_normalization": "explicit zero/null static defaults and omitted defaults are equivalent; executable instructions not normalized",
+  "preserves": [
+    "first-use prompt and acknowledgement preference",
+    "auto-dark preference and user choices",
+    "original 50ms delayed theme callback for prompt path",
+    "balanced/high-performance paths and theme restoration",
+    "all resource and manifest entries"
+  ],
+  "device_tested": false,
+  "installed": false,
+  "v10_tree_changed": false,
+  "delivery": "offline postboot Magisk trial only; not an early-scan APK",
+  "signature_note": "Original signer metadata retained, not a newly valid cryptographic signature"
+}

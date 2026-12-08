@@ -1,5 +1,9 @@
 # Patch catalog
 
+## 2026-12-08 battery-saver click order v0.1 offline trial
+
+Module fixo_battery_saver_click ZIP df7011a79754d584d6bf5eeaf1fb499a75112a797ab4135db618a540546c23ed. Exact v10-matching Battery source a4060e58a1564cb80e204c1e8a1715ef8a4ac3687b26bee1eb3795a642214e9d. Preserve original prompt/dark preference; success-gate theme and local selection in both enable paths. Only classes2.dex and one class logic differ. Offline checks pass; not installed, not device-tested, not ROM-staged. Source patch/battery-saver-click-order, report reports/battery-saver-click-order-2026-12-08.md, artifact temp4/battery-saving-2026-12-08. Disable module/reboot for future rollback; current flashing tablet untouched.
+
 ## 2026-12-08 iPhone/communication candidates obsolete by owner request
 
 All previous contacts/PBAP import, dedup and deleted-cache candidates (including fixo_v9_pbap_client v0.1/v0.2 and pending v0.3), HFP and SMS-contact/shared-communication repair follow-ups are no longer needed. Keep archives/source/historical test results, but do not treat them as current recommendations or resume testing, installation, solidification or packaging. This documentation update did not disable/uninstall modules, clear data or modify ROM trees. Non-communication modules in the mixed v9 report remain separately scoped. New explicit owner request required to reconsider communication work.
