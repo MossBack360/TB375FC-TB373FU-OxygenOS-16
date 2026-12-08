@@ -1,5 +1,11 @@
 # TB375FC OxygenOS port handoff
 
+## 2026-12-08 通讯录／共享通讯修复已过时，停止继续
+
+用户明确表示“通讯录不用修了，共享通讯一系列不用修了”，要求本窗口相关方案暂时记录为过时。此前 iPhone/PBAP 联系人同步、刷新去重和删除标记清理，以及共享通讯相关 HFP、短信联系人等候选方案均退出当前修复待办；不再等待通话结束后自动继续，不安装/固化/打包这些旧候选。历史实测、源码、ZIP 和回滚记录保留，仅作历史参考，不能视为当前推荐方案或当前设备状态。
+
+最新 v10 离线撤回依据见 reports/v10-iphone-stock-revert-and-hidden-entries-2026-12-08.md。本次只更新记录，没有 ADB、模块启停、回滚、数据清理或 ROM 树修改；不扩大撤回已有 Android/OPlus 通信共享实现。音频旋转、抬起唤醒、Settings、充电动画等非通讯项不因本条一并作废。只有用户将来明确重新提出，才重新评估通讯修复。
+
 ## 2026-12-07 Settings and iPhone phonebook continuation
 
 Installed postboot Settings fixo_settings_confirmed v9.2-test and dedicated fixo_v9_pbap_client v0.2-test. Reboot verified exact mounted APK hashes 94a8f295... / b71e6162..., boot_completed=1, Settings PID2800, Bluetooth PID8266 and SystemUI PID2244 stable; native rotation/wake remain running. Settings first raw-Dex experiment failed sorted string IDs and was rolled back; current successor reassembles classes5 only and opens normally. Hidden auto-rotation title corrected, lift UI now targets Global ambient_tilt_to_wake; physical switch regression pending owner.

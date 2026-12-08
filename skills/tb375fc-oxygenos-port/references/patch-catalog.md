@@ -1,5 +1,9 @@
 # Patch catalog
 
+## 2026-12-08 iPhone/communication candidates obsolete by owner request
+
+All previous contacts/PBAP import, dedup and deleted-cache candidates (including fixo_v9_pbap_client v0.1/v0.2 and pending v0.3), HFP and SMS-contact/shared-communication repair follow-ups are no longer needed. Keep archives/source/historical test results, but do not treat them as current recommendations or resume testing, installation, solidification or packaging. This documentation update did not disable/uninstall modules, clear data or modify ROM trees. Non-communication modules in the mixed v9 report remain separately scoped. New explicit owner request required to reconsider communication work.
+
 ## 2026-12-07 Settings and PBAP postboot successors
 
 fixo_settings_confirmed v9.2-test ZIP8f2858d7856d7af4ae6fb431d0330600da323e52613813963546e010776d95de, mounted APK94a8f295d98f5c6f77c13f9e4a58baf0a349d6188b40abefcb1882b7dae4ed99. fixo_v9_pbap_client v0.2-test ZIP92ade8b87a21ce1968d731331358dbf71ac84178e633898b5c677d145d3f1de2, mounted APKb71e61628978dadde9446adc141c96c6fad775fb406d3048b8920e35aedf77c1. Both reboot tested. Owner confirmed397 contacts; postboot397 again. PBAP visible dedup works in this test, deleted-cache-row cleanup v0.3 remains untested. Settings raw-Dex candidate abandoned (unsorted string IDs); use reassembled classes5 successor only. Source patch/v9-runtime-repair, full report reports/v9-runtime-repair-2026-12-07.md. Charger policy-only test remains uninstalled. Disable corresponding module and reboot for rollback.

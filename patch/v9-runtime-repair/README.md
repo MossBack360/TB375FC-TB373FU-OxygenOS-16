@@ -1,5 +1,14 @@
 # v9 runtime test source
 
+## Communication sources retired, 2026-12-08
+
+Owner cancelled contacts and communication-sharing repairs. The PBAP property,
+refresh and hard-delete scripts below are retained as historical source only;
+do not run, install, solidify or package them as current fixes. The pending v0.3
+candidate is not a next task. This does not retire the unrelated Settings,
+rotation/wake or charger sources. No device/module/data change was made when
+recording this status. See the newer v10 stock-iPhone revert report.
+
 Work in a new isolated dated directory with copies of these source scripts.
 Pull the exact v9 Settings.apk and Bluetooth.apk under the input names in the
 scripts; never commit those proprietary inputs or generated APK/DEX/ZIP files.

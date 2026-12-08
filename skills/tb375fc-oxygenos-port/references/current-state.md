@@ -1,5 +1,9 @@
 # Current state — 2026-09-14
 
+## 2026-12-08 communication repair series obsolete / not needed
+
+Owner cancelled contacts and all communication-sharing repair follow-ups. Prior iPhone/PBAP refresh/deleted-cache, HFP and SMS-contact candidates are historical only; do not automatically test, install, solidify or package them. No device/module/data or ROM-tree change was made for this status update. Preserve evidence; use the newer v10 stock-iPhone revert report as offline baseline. Non-communication rotation/wake/Settings/charger work is unaffected. Resume communication repair only on a new explicit owner request.
+
 ## 2026-12-07 postboot Settings/PBAP modules
 
 Settings v9.2-test and dedicated PBAP v0.2-test installed and rebooted: exact mounted hashes verified, Settings/Bluetooth/SystemUI stable. Owner confirmed397 imported iPhone contacts; reboot imported397 again without visible duplication. PBAP v0.2 retains deleted cache rows; v0.3 cleanup candidate untested. Settings first raw-Dex test failed, rolled back and blocked; reassembled classes5 successor opens normally, hidden switch physical test pending. Charger test not installed. Active iPhone call observed, so further Bluetooth/reboot tests deferred. No v9 image changes and no HFP/Dolby experiments resumed. See reports/v9-runtime-repair-2026-12-07.md.

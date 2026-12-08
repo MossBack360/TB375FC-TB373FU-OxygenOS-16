@@ -1,5 +1,9 @@
 # v9 runtime repair, 2026-12-07
 
+## 2026-12-08 status override: communication work obsolete / not needed
+
+Owner explicitly cancelled contacts and the communication-sharing repair series. All iPhone/PBAP import, refresh/deleted-cache cleanup, HFP and SMS-contact follow-ups below are historical only, not current work or recommended candidates. Do not resume after a call ends; do not install, solidify or package these old candidates without a new explicit request. Preserve artifacts and evidence. The non-communication Settings, rotation, wake and charger findings are not cancelled by this status override. See the v10 stock-iPhone revert report dated2026-12-08 for the newer offline baseline. This status update did not inspect or change the tablet, remove modules/data, or alter ROM trees.
+
 Authoritative repository: E:/工程/github/xiaoxin Oxygen/fixO.
 v9 package and images remain unchanged. HFP and Dolby remain paused.
 
